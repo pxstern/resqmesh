@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-void: #040811;
+  --color-abyss: #070d18;
+  --color-obsidian: #0b1424;
+  --color-slate-panel: rgba(7, 13, 24, 0.66);
+  --color-mesh-cyan: #22d3ee;
+  --color-wave-blue: #2f9dc7;
+  --color-outage-red: #e55353;
+}
+
+@layer base {
+  html {
+    background-color: #040811;
+    color: #e8eef6;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: #040811;
+    color: #e8eef6;
+    overflow-x: hidden;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom subtle glass surfaces */
+.glass-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(9, 17, 30, 0.72) 0%,
+    rgba(5, 10, 20, 0.62) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow:
+    0 24px 64px -20px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-subtle {
+  background: rgba(6, 12, 22, 0.52);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.glass-alert {
+  background: linear-gradient(
+    180deg,
+    rgba(36, 11, 16, 0.72) 0%,
+    rgba(18, 7, 11, 0.68) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  box-shadow:
+    0 20px 56px -18px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(248, 113, 113, 0.12);
+}
+
+.glass-cyan {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 28, 38, 0.68) 0%,
+    rgba(5, 14, 24, 0.64) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(34, 211, 238, 0.24);
+  box-shadow:
+    0 22px 60px -20px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(103, 232, 249, 0.12);
+}
+
+/* Soft cinematic vignette + peripheral DoF feel */
+.cinematic-vignette {
+  background: radial-gradient(
+    ellipse 80% 72% at 50% 48%,
+    rgba(4, 8, 17, 0) 42%,
+    rgba(3, 6, 14, 0.42) 78%,
+    rgba(2, 4, 10, 0.84) 100%
+  );
+}
+
+.text-shadow-cinematic {
+  text-shadow:
+    0 2px 24px rgba(2, 6, 14, 0.85),
+    0 8px 40px rgba(2, 6, 14, 0.65);
+}
+
+/* Thin custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #040811;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse,
+  .animate-ping,
+  .animate-bounce {
+    animation: none !important;
+  }
+}
+
+/* Subtle scanline grain for command center only */
+.cc-grid-surface {
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(34, 211, 238, 0.06), transparent 44%),
+    radial-gradient(circle at 85% 90%, rgba(15, 76, 117, 0.09), transparent 48%);
+}
+
+@keyframes packetFlow {
+  0% {
+    stroke-dashoffset: 32;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-packet-flow {
+  animation: packetFlow 1.2s linear infinite;
+}
+
+@keyframes subtlePulse {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-subtle-pulse {
+  animation: subtlePulse 2.8s ease-in-out infinite;
+}
